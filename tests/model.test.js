@@ -122,3 +122,8 @@ assert.equal(model.pluginUpdateLabel(plugin), "Plugin 1.3.0 is available (you ha
 assert.equal(model.pluginUpdateLabel(model.pluginUpdate('{"git":true,"local":"1.3.0","remote":"1.3.0","behind":1}')), "1 new plugin change available");
 assert.equal(model.pluginUpdate('{"git":false,"local":"1.3.0"}').available, false);
 console.log("model tests passed");
+assert.equal(model.discordModelsUrl('grave.tail.ts.net.', '/grave/'), 'https://grave.tail.ts.net/grave/#discord-models');
+assert.equal(model.discordModelsUrl('grave.tail.ts.net@evil.example', '/grave/'), '');
+for (const path of [undefined, '/term/', '//evil.example', '/grave/?key=a', '/grave/#token']) {
+    assert.equal(model.discordModelsUrl('grave.tail.ts.net', path), '');
+}

@@ -549,6 +549,8 @@ Panel {
     return values
   }
   function linkUrl(name) {
+    if (name === "discord_models")
+      return current && current.reachable && current.summary && !refreshing ? Model.discordModelsUrl(current.dns, current.summary.links.discord_models) : ""
     var path = current && current.summary ? Model.safePath(current.summary.links[name]) : ""
     return current && path ? "https://" + current.dns + path : ""
   }
@@ -899,6 +901,15 @@ Panel {
                 spacing: Style.space(10)
                 PanelSeparator { width: parent.width; foreground: root.foreground }
                 PanelSectionHeader { text: "PASSAGEWAYS"; foreground: root.foreground; fontFamily: root.fontFamily }
+                Button {
+                  visible: root.linkUrl("discord_models") !== ""
+                  width: parent.width
+                  text: "Discord models"
+                  bordered: true
+                  foreground: root.foreground
+                  fontFamily: root.fontFamily
+                  onClicked: root.openLink("discord_models")
+                }
                 RowLayout {
                   width: parent.width; spacing: Style.space(6)
                   Button { visible: root.linkUrl("dashboard") !== ""; Layout.fillWidth: true; text: "Dashboard"; iconText: "󰖟"; bordered: true; foreground: root.foreground; fontFamily: root.fontFamily; onClicked: root.openDashboard() }

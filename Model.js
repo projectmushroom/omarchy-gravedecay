@@ -14,6 +14,11 @@ function safePath(value) {
     return /^\/(?!\/)(?!.*[\\\x00-\x1f\x7f])/.test(path) ? path : ""
 }
 
+function discordModelsUrl(host, path) {
+    var dns = safeDnsName(host)
+    return dns && ["/", "/grave", "/grave/"].indexOf(path) >= 0 ? "https://" + dns + path + "#discord-models" : ""
+}
+
 function safeDesktopEntry(value) {
     var entry = String(value || "").trim()
     return /^[A-Za-z0-9_.-]+\.desktop$/.test(entry) ? entry : ""
