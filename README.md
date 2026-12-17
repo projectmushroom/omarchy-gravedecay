@@ -14,6 +14,8 @@ subtly breathing while discovery runs.
 - Omarchy-native hero, typography, colors, spacing, meters, cards, and controls
 - CPU, memory, and disk history kept only in Quickshell memory
 - Sessions, service/container health, uptime, temperatures, and observation age
+- **Passageways → Discord models** opens the selected grave’s channel defaults
+  in its owner dashboard when advertised. The plugin never reads Discord settings.
 - Owner-gated T3 chat tracking with working/attention counts and deep links
 - Talk to each grave's Gravekeeper and Diggers from the panel: pick up recent
   conversations, follow running turns, stop, finish, and resume a
